@@ -6,3 +6,12 @@ coverage/
 bench/results/raw/
 fuzz-failures/
 qa-output/
+
+.env*
+!.env.example
+.dev.vars
+*.db
+data/
+test-results/
+qa-output/
+graphify-out/
