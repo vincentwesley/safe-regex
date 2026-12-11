@@ -11,3 +11,9 @@ Before a session ends, update `docs/HANDOVER.md`. Both of Vin's Claude accounts 
 - Waiting on Vin: anything only Vin can do, or "nothing"
 
 Commit it with the session's work. Skip this only when the session changed nothing.
+
+## Done when
+
+The package is on npm with linear-time matching, the playground draws the automaton, and the README shows a ReDoS pattern that hangs V8 but not this.
+
+Once this is met, the project is finished: don't add features or polish, only fix real bugs.
