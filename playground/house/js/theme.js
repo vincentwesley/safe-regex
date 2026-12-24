@@ -13,8 +13,9 @@ export function setTheme(t) {
 export function initThemeToggle(button) {
   if (!button) return;
   const sync = (t) => {
+    // pressed = light theme on. The name stays fixed and keeps the visible text, so voice control
+    // ("click Light / dark") and screen readers agree (WCAG 2.5.3 Label in Name).
     button.setAttribute("aria-pressed", String(t === "light"));
-    button.setAttribute("aria-label", t === "light" ? "Light theme on, switch to dark" : "Dark theme on, switch to light");
   };
   const cur = () => (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
   sync(cur());
