@@ -2,8 +2,9 @@
 
 ## Status
 - Status: Shipped
-- Updated: 2026-12-21
-- This session: started this file so the DevPulse hub can show the project's stage (the hub reads `docs/next-session.md`, not `docs/HANDOVER.md`), and pointed the progress-notes rule in `CLAUDE.md` at it. Docs only.
+- Updated: 2026-12-24
+- This session (24 Dec, builder): the open PRs (#5 to #8) and Dependabot #4 are now one draft, so Vin merges once.
+- Earlier: started this file so the DevPulse hub can show the project's stage (the hub reads `docs/next-session.md`, not `docs/HANDOVER.md`), and pointed the progress-notes rule in `CLAUDE.md` at it. Docs only.
 - Next step: optional: a lazy DFA layer for faster matching on harmless input (12 to 52 times slower than V8 today).
 - Waiting on Vin: merge #5 (security fixes), #6 (X link @Vinnql_), Dependabot #4 and draft #7 (press Ready for review first), in any order.
 
