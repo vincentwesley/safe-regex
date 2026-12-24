@@ -7,13 +7,15 @@
 
 **A JavaScript regular-expression engine that can't be made to hang.** `SafeRegExp` has the same API and gives the same results as the built-in `RegExp`, but it compiles the pattern to an automaton and matches it in time proportional to the input. Catastrophic backtracking — the cause of ReDoS outages — cannot happen, whatever the pattern and whatever the input.
 
+**Live:** https://vincentwesley.github.io/safe-regex/ (try it, nothing to install) · **Stage:** finished; only real bugs get fixed
+
+![The playground racing both engines on the same pattern](docs/img/race.png)
+
 ## New here? What is this?
 
 A **regular expression** ("regex") is a short search pattern that programs use to check text, for example "does this look like an email address?". Most of the time it works fine. But some patterns can be tricked: a specially crafted text makes the program try an enormous number of ways to match, and it runs for minutes instead of milliseconds. That is called **ReDoS** (a "freezing" attack). In 2016 a single pattern like this took Stack Overflow offline for 34 minutes.
 
 **safe-regex** is a replacement regex engine for JavaScript that can't freeze like that: it always finishes in time proportional to the length of the text. It also includes a checker that tells you which of your existing patterns are risky.
-
-**Try it in your browser: https://vincentwesley.github.io/safe-regex/ - no install needed.**
 
 ```js
 import { SafeRegExp } from '@vincentwesley/safe-regex';
