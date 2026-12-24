@@ -12,6 +12,8 @@ Before a session ends, update `docs/HANDOVER.md`. Both of Vin's Claude accounts 
 
 Commit it with the session's work. Skip this only when the session changed nothing.
 
+Keep Vin's project sheet current too: at the end of every session, before reporting, update this project's row in its source tab of "Vin's Projects" (Focus Projects, Autopilot Projects or IRL & Robotics) with status, next step, open PRs and progress toward Done when. Never edit the Now or Shipped & Upkeep tabs.
+
 ## Done when
 
 The package is on npm with linear-time matching, the playground draws the automaton, and the README shows a ReDoS pattern that hangs V8 but not this.
