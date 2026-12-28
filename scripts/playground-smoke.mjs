@@ -66,6 +66,20 @@ try {
   await page.waitForFunction(() => /gave up/.test(document.querySelector('#demo-caption').textContent), null, { timeout: 90000 });
   await page.click('#demo-close');
   if (!(await page.locator('#demo-banner').isHidden())) fail('demo banner did not close');
+  // Very large text on a phone (found 29 Dec 2026): at 200% the step cards and the flag checkboxes ran off a 360px screen.
+  const bigCtx = await browser.newContext({ viewport: { width: 360, height: 780 }, bypassCSP: true }); // the check adds one style rule
+  const big = await bigCtx.newPage();
+  await big.goto(url);
+  await big.waitForSelector('#verdict .verdict');
+  await big.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const cut = await big.evaluate(() =>
+    [...document.querySelectorAll('main *')]
+      .filter((el) => el.checkVisibility() && el.getBoundingClientRect().width > 1 && el.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+      .filter((el) => { for (let q = el.parentElement; q && q !== document.body; q = q.parentElement) if (getComputedStyle(q).overflowX !== 'visible') return false; return true; })
+      .map((el) => el.tagName + '.' + el.className),
+  );
+  if (cut.length) fail(`200% text runs off a 360px screen: ${cut.slice(0, 5).join(', ')}`);
+  await bigCtx.close();
   if (errors.length) fail(`console errors: ${errors.join(' | ')}`);
   if (!process.exitCode) console.log(`PASS: playground smoke test (${nodes} automaton nodes, ${results} checker results, ${sampleResults} sample-list results, ${pieces} explainer rows, built-in engine gave up, demo finished)`);
 } catch (e) {
