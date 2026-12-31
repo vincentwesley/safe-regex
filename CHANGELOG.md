@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- Playground: the Light / dark button keeps its visible text as its name for screen readers and voice control; whether the light theme is on is read out as pressed or not pressed.
+
 ### Added
 - Playground: a plain-English "What this pattern means" breakdown built from the library parser, a one-line description for every example, sample texts and sample pattern lists (plus downloadable files in `samples/`), opening a local text file (200 KB max, never uploaded), and a "Show me in 30 seconds" guided demo. Error messages now use plain sentences, with the library wording under "Technical detail". The checker skips blank lines and `#` notes.
 

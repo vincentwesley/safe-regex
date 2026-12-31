@@ -2,6 +2,14 @@
 
 Status file for resuming work in a new session.
 
+## Status
+
+- Status: In review
+- Updated: 2026-12-16
+- This session: health check of `main` (typecheck, lint, tests, build, axe on the playground at 375px and desktop in both themes). The Light / dark button's screen-reader name did not contain its visible text (axe `label-content-name-mismatch`, serious); fixed.
+- Next step: merge the open PRs (#4, #5, #6) and this fix PR.
+- Waiting on Vin: the merges above
+
 ## Where things are
 * Engine: `src/` (parser → compiler → Pike VM; `regexp.ts` is the public `SafeRegExp` class). ReDoS checker: `src/analyze/`.
 * Fuzzer: `scripts/fuzz.mjs` + `scripts/fuzz-lib.mjs`. Benchmarks: `bench/` (results in `bench/results/`). Playground: `playground/` → `dist/playground/`.

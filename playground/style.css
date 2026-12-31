@@ -24,7 +24,7 @@ a { color: var(--accent); }
 .hs-textarea { min-height: 7rem; font-size: var(--step-0); }
 
 /* three steps */
-.steps { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s3); }
+.steps { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--s3); }
 .steps li { display: flex; gap: var(--s3); align-items: center; padding: var(--s3); background: var(--bg-elev); box-shadow: var(--pix); }
 .step-n { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; font: 400 1rem var(--font-label); color: var(--accent-fg); background: var(--accent); box-shadow: 3px 3px 0 0 var(--fx-2); }
 
@@ -50,7 +50,7 @@ details.more[open] { padding-bottom: var(--s2); }
 .hint { margin: 0; color: var(--fg-muted); font-size: var(--step--1); }
 fieldset.flags { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: var(--s1); }
-.flag-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.flag-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .check { display: flex; align-items: center; min-height: 48px; gap: var(--s1); cursor: pointer; }
 .check code { color: var(--fg-muted); font-size: var(--step--1); }
 .narrow { max-width: 12rem; }
@@ -170,4 +170,11 @@ pre { background: var(--bg); padding: var(--s3); overflow: auto; font-size: 0.8r
 }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
+}
+
+/* Very large text (a phone's text setting turned up: from about 120% on a 360px screen): long words break and the logo
+   picker wraps instead of running off the side. At normal sizes none of this applies. */
+@media (max-width: 18.99rem) {
+  :where(h1, h2, h3, p, li, label, button, dd, dt, strong) { overflow-wrap: anywhere; }
+  .studio-signoff .logo-pick { flex-wrap: wrap; border-radius: 1.5rem; }
 }

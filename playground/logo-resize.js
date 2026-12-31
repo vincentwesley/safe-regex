@@ -43,6 +43,10 @@ if (link && svg) {
   let dragging = false;
   let suppress = false;
   const max = () => narrow.matches ? X.middle : X.long;
+  // Firefox ignores -webkit-user-drag (logo.css) and starts its own link drag after a few pixels, which cancels the
+  // pointer events, so the logo never changed there (Firefox test run, 31 Dec 2026). Enter and a plain click still open it.
+  link.setAttribute("draggable", "false");
+  link.addEventListener("dragstart", (e) => e.preventDefault());
   link.addEventListener("pointerdown", (e) => {
     if (!e.isPrimary || e.button) return;
     id = e.pointerId;
